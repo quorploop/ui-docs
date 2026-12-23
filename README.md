@@ -5,6 +5,9 @@ Documentation site for [mp02-ui](https://git.brokenpipes.de/mp02/ui), built with
 `npm install` and `npm run dev` to read it locally; `npm run build` writes plain HTML files to `dist/`,
 with relative links, so they work under any path and straight from disk.
 
+On GitHub, every push to `main` publishes the site to GitHub Pages (`.github/workflows/pages.yml`):
+https://quorploop.github.io/ui-docs/
+
 Every section is its own page, under a folder per top page: `src/pages/lists/rowlist.md` and so on (`start/` for
 the start page's). The top pages (`src/pages/*.md`, listed in `src/site.ts`) only introduce and list their sections:
 a section's frontmatter has its `order` and optionally a `description` for that list (otherwise its first sentences).
