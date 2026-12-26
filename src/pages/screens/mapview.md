@@ -51,6 +51,12 @@ map.setFocus(0.5f, 0.66f);     // the centre in the lower third, to see more ahe
 map.setFooter(new MapView.Footer(Turn.LEFT, "Turn left", "Karl-Liebknecht-Str.", "120 m"));
 ```
 
+<div class="shots">
+  <img src="../img/guidance.png" alt="A route on the map, north up, over the footer: a left-turn arrow, 120 m, Grimmaische Straße and 850 m" width="320" height="240">
+  <img src="../img/heading.png" alt="The same route turned and drawn closer, the centre in the lower third" width="320" height="240">
+  <img src="../img/crosshair.png" alt="A crosshair at the centre of the map and the header “To: OK takes this point”" width="320" height="240">
+</div>
+
 Place labels stay upright, and the keys still move the map in the screen's directions. The footer is a panel under a
 hairline, `FOOTER_HEIGHT` (86) high. It has a line in 40 with the [`Turn`](../drawing/glyphs.html) glyph in front, a
 grey line in 24, and a value at the right end of that line. Without the big line, the small one stands alone in white.

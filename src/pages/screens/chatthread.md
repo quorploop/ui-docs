@@ -9,7 +9,7 @@ order: 8
 A conversation as bubbles: received on the left, sent on the right, a small header above each.
 
 <div class="shots">
-  <img src="../img/chat.png" alt="A received bubble on the left and a sent bubble on the right" width="320" height="240">
+  <img src="../img/chat.png" alt="Outlined bubbles: the end of a received one on the left; the selected sent one on the right quotes Mira Keller and has a timer after its header" width="320" height="240">
 </div>
 
 ```java
@@ -60,5 +60,9 @@ QuoteBar q = new QuoteBar(context);
 q.set("Anna", "Are you coming tonight?");   // shows it
 q.clear();                                  // hides it again
 ```
+
+<div class="shots">
+  <img src="../img/reply.png" alt="A quote of Mira Keller over an empty reply field" width="320" height="240">
+</div>
 
 Both draw with [`Draw.quote`](../drawing/draw.html). The gallery's "Reply field" shows the bar.

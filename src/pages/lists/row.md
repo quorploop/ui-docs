@@ -40,6 +40,10 @@ Row.of("Anna Berger")
 
 A step of a route, as in the gallery's "Steps":
 
+<div class="shots">
+  <img src="../img/steps.png" alt="Route steps with turn arrows in the margin; Grimmaische Straße selected with a left-turn arrow in front" width="320" height="240">
+</div>
+
 ```java
 Row.of("Turn left into Karl-Liebknecht-Str.")
     .label("In 120 m")

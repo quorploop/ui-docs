@@ -10,6 +10,10 @@ order: 11
 from, the title on the anchor line and an optional dot scale under it. Below are grey lines: the time, with the state
 dot while it plays, and an optional timer line.
 
+<div class="shots">
+  <img src="../img/player.png" alt="Now playing: The Magic Mountain over Chapter 3, a dot scale, the time with the state dot, Stops after chapter 4" width="320" height="240">
+</div>
+
 ```java
 PlayerScreen s = new PlayerScreen(context);
 s.setListener(new PlayerScreen.Listener() {
@@ -52,6 +56,10 @@ The player's list of chapters or sounds is a [RowList](../lists/rowlist.html). `
 plays with the state dot: left of the text when unselected, in front of the second line when selected. A
 [value row](../lists/value-rows.html) on top can set the sleep timer. OK on an item opens this screen; Back here returns
 to the list.
+
+<div class="shots">
+  <img src="../img/playlist.png" alt="A list of chapters: Chapter 3 selected, with the state dot in front of its time line" width="320" height="240">
+</div>
 
 ```java
 rows.add(Row.value("Sleep timer", Values.choices(0, "Off", "This chapter", "2 chapters")).build());

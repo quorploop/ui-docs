@@ -32,6 +32,10 @@ Row.of("8:15 RE 3").sub("Platform 4").mark(Mark.signal("+5")).build();
 Row.of("Weimar").marks(Mark.text("8:52"), Mark.signal("cancelled")).build();
 ```
 
+<div class="shots">
+  <img src="../img/signals.png" alt="8:15 RE 3 selected with +5 in the signal colour, Change with −5 below" width="320" height="240">
+</div>
+
 Toggling a selection circle on OK:
 
 ```java
