@@ -336,6 +336,42 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
   .font-sample p.dim { color: var(--dim); }
   .font-sample span { color: var(--dim); font-size: 13px; text-align: right; }
 
+  /* The web gallery (public/gallery/phone.js) */
+  .phone { margin: 24px 0 8px; }
+  .phone-body {
+    display: grid; grid-template-columns: minmax(0, 480px) auto; align-items: center; gap: 20px 28px;
+    width: fit-content; max-width: 100%; box-sizing: border-box; padding: 22px;
+    border: 1px solid var(--faint); border-radius: 28px; outline: none;
+  }
+  .phone-body:focus-visible, .phone-body:focus-within { border-color: var(--dim); }
+  .phone-body canvas { display: block; width: 100%; max-width: 480px; aspect-ratio: 4 / 3; height: auto; outline: 1px solid var(--faint); cursor: pointer; }
+  .phone-keys { display: flex; flex-direction: column; gap: 18px; }
+  .phone-nav {
+    display: grid; gap: 6px; grid-template: "back up ." 44px "left ok right" 44px ". down ." 44px / 52px 52px 52px;
+  }
+  .phone-pad { display: grid; gap: 6px; grid-template-columns: repeat(3, 52px); grid-auto-rows: 34px; }
+  .phone-keys button {
+    padding: 0; border: 1px solid var(--faint); border-radius: 10px; background: none; color: var(--dim);
+    font: 15px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .phone-keys button:hover { color: var(--fg); border-color: var(--dim); }
+  .phone-keys button:active { background: rgba(255, 255, 255, .12); color: var(--fg); }
+  .phone-nav [data-key="OK"] { border-radius: 50%; color: var(--fg); }
+  .phone-nav [data-key="Back"] { font-size: 13px; }
+  .phone-status { grid-column: 1 / -1; margin: -6px 0 0; color: var(--dim); font-size: 14px; }
+  .phone-settings { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0 0; color: var(--dim); font-size: 14px; }
+  .phone-choice { display: inline-flex; gap: 6px; margin-left: 6px; vertical-align: middle; }
+  .phone-choice button {
+    width: 22px; height: 22px; padding: 0; border: 1px solid var(--faint); border-radius: 50%; background: var(--c); cursor: pointer;
+  }
+  .phone-choice button[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .phone-lang button { width: auto; height: 22px; padding: 0 7px; border-radius: 6px; background: none; color: var(--dim); font: 12px system-ui, sans-serif; }
+  .phone-lang button[aria-pressed="true"] { color: var(--fg); outline-width: 1px; }
+  @media (max-width: 760px) {
+    .phone-body { grid-template-columns: minmax(0, 480px); justify-items: center; padding: 14px; }
+    .phone-keys { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  }
+
   /* Collector pages and section pages */
   .crumb { margin: 40px 0 0; font-size: 15px; }
   .crumb a { color: var(--dim); text-decoration: none; }
