@@ -135,20 +135,30 @@ function wifi(right, baseline, h, level) {
 
 // ---------------------------------------------------------------- the files
 mkdirSync(OUT, { recursive: true });
-const P = 3;   // padding around each glyph, in points
-for (const k of ['IN', 'OUT', 'MISSED']) svg('arrow-' + k.toLowerCase(), 12 + 2 * P, 12 + 2 * P, stroke(FG, 1.7, arrow(P, 12 + P, 12, k)), `Arrow.${k}`);
+// Square glyphs all come out ICON px big: drawn in their own box of `box` points from 0, with padding in proportion,
+// so that a 12-point arrow and a 28-point turn line up in the table (not to scale with each other).
+const ICON = 48;
+function square(name, box, body, title) {
+  const pad = box * 0.15, v = box + 2 * pad;
+  writeFileSync(join(OUT, name + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${ICON}" height="${ICON}" viewBox="${n(-pad)} ${n(-pad)} ${n(v)} ${n(v)}">`
+    + `<title>${title}</title>${body}</svg>\n`);
+}
+const P = 3;   // padding around the wide glyphs, in points
+for (const k of ['IN', 'OUT', 'MISSED']) square('arrow-' + k.toLowerCase(), 12, stroke(FG, 1.7, arrow(0, 12, 12, k)), `Arrow.${k}`);
 for (const k of ['STRAIGHT', 'LEFT', 'RIGHT', 'SLIGHT_LEFT', 'SLIGHT_RIGHT', 'SHARP_LEFT', 'SHARP_RIGHT', 'U_TURN', 'ROUNDABOUT', 'START', 'DESTINATION'])
-  svg('turn-' + k.toLowerCase().replace('_', '-'), 28 + 2 * P, 28 + 2 * P, turn(P, 28 + P, 28, k, FG), `Turn.${k}`);
-for (const t of [12, 9, 6, 3, 0]) svg('timer-' + t, 12 + 2 * P, 12 + 2 * P, timer(P, 12 + P, 12, t, FG), `Timer, ${t} of 12`);
-svg('choice-off', 16 + 2 * P, 16 + 2 * P, choice(P, 8 + P, false, FG), 'Choice.OFF');
-svg('choice-on', 16 + 2 * P, 16 + 2 * P, choice(P, 8 + P, true, FG), 'Choice.ON');
-svg('count', 20 + 2 * P, 20 + 2 * P, count(P, 18 + P, 3, FG), 'Count 3');
-svg('idle-count', 21 + 2 * P, 21 + 2 * P, idleCount(P, 24 * 0.76 + P, 24, 3, FG), 'Idle count 3');
-svg('badge', 24 + 2 * P, 24 + 2 * P, badge(12 + P, 12 + P, 24, 'D', 16, FG), 'Badge D');
-svg('state-dot', 9 + 2 * P, 9 + 2 * P, stateDot(P, 9 + P + 24 * 0.27 - 4.5, 24), 'State dot');
-svg('dot', 10 + 2 * P, 10 + 2 * P, circle(5 + P, 5 + P, 5, ' fill="#97c459"'), 'Dot');
-svg('pulse', 9 + 2 * P, 9 + 2 * P, pulse(4.5 + P, 4.5 + P), 'Pulse');
-svg('bell', 24 * 0.62 * 0.86 + 2 * P, 24 * 0.62 + 2 * P, bell(P, 24 * 0.62 + P, 24, FG), 'Bell');
+  square('turn-' + k.toLowerCase().replace('_', '-'), 28, turn(0, 28, 28, k, FG), `Turn.${k}`);
+for (const t of [12, 9, 6, 3, 0]) square('timer-' + t, 12, timer(0, 12, 12, t, FG), `Timer, ${t} of 12`);
+square('choice-off', 16, choice(0, 8, false, FG), 'Choice.OFF');
+square('choice-on', 16, choice(0, 8, true, FG), 'Choice.ON');
+square('count', 20, count(0, 18, 3, FG), 'Count 3');
+const IR = 24 * 0.42;   // the idle count's circle: radius h * 0.42 around baseline - h * 0.34
+square('idle-count', 2 * IR, idleCount(0, IR + 24 * 0.34, 24, 3, FG), 'Idle count 3');
+square('badge', 24, badge(12, 12, 24, 'D', 16, FG), 'Badge D');
+square('state-dot', 9, stateDot(0, 4.5 + 24 * 0.27, 24), 'State dot');
+square('dot', 10, circle(5, 5, 5, ' fill="#97c459"'), 'Dot');
+square('pulse', 9, pulse(4.5, 4.5), 'Pulse');
+const BH = 24 * 0.62, BW = BH * 0.86;   // the bell is a little narrower than high: centred in a square
+square('bell', BH, bell((BH - BW) / 2, BH, 24, FG), 'Bell');
 svg('dots', dotsWidth(10, 4.5, 15) + 2 * P, 9 + 2 * P, dots(P, 4.5 + P, 4, 10, 4.5, 15, FG), 'Dot scale, 4 of 10');
 svg('dots-small', dotsWidth(10, 3, 9) + 2 * P, 6 + 2 * P, dots(P, 3 + P, 4, 10, 3, 9, FG), 'Dot scale in a row, 4 of 10');
 svg('page-dots', dotsWidth(4, 3, 9) + 2 * P, 6 + 2 * P, dots(P, 3 + P, 0, 4, 3, 9, FG, 1), 'Page dots, 2 of 4');

@@ -305,7 +305,7 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
   .shots img { flex: 0 1 320px; min-width: 0; height: auto; outline: 1px solid var(--faint); }
   hr { border: 0; border-top: 1px solid var(--faint); }
   /* Glyphs, colours and type as the library draws them */
-  .glyphs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 220px; }
+  .glyphs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 212px; max-width: 220px; }
   .glyphs img { max-width: 100%; height: auto; }
   td:has(> .glyphs) { vertical-align: middle; }
   .glyph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 16px 8px; margin: 20px 0; }
