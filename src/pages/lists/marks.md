@@ -11,6 +11,7 @@ Marks stand at the right end of a row, laid out from the right edge in the order
 | Mark | Shown | |
 |---|---|---|
 | `Mark.text("19:56")` | unselected rows | A short grey value. |
+| `Mark.signal("+5")` | all rows | A short live value in the signal colour, at row size. |
 | `Mark.count(3)` | all rows | Unread count in a circle, at most 99. |
 | `Mark.letter("D")` | all rows | One letter in a circle, e.g. a draft. |
 | `Mark.dots(4, 10)` | unselected rows | A dot scale. |
@@ -22,6 +23,14 @@ Marks stand at the right end of a row, laid out from the right edge in the order
   <img src="../img/colors.png" alt="Colour dots and selection circles" width="320" height="240">
   <img src="../img/dots.png" alt="Rows with dot scales" width="320" height="240">
 </div>
+
+`Mark.signal` is for a deviation that is true right now, such as a delay or "cancelled". Ordinary values stay
+`Mark.text`. An empty signal shows nothing. The gallery's "Live values" shows them:
+
+```java
+Row.of("8:15 RE 3").sub("Platform 4").mark(Mark.signal("+5")).build();
+Row.of("Weimar").marks(Mark.text("8:52"), Mark.signal("cancelled")).build();
+```
 
 Toggling a selection circle on OK:
 

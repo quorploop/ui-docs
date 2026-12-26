@@ -22,6 +22,8 @@ Immutable. Change a row with `row.toBuilder()…build()` and `list.replaceRow(i,
 | `label(text)` | Small white line over the selected row ("Today at 19:56"). |
 | `labelCount(n)` | Count in a circle after the label, shown from 2. |
 | `arrow(Arrow)` | `INCOMING`, `OUTGOING` or `MISSED`, in front of the row. |
+| `turn(Turn)` | The direction of a route step: in the margin when unselected, in front of the text when selected. |
+| `dot()` | The state dot of the item that plays: left of the text, or in front of the second line when selected. |
 | `mark(m)`, `marks(m…)` | Marks at the right end, see [Marks](marks.html). |
 | `choice(Choice)` | Sets the selection circle. |
 | `tag(object)` | Anything of the app, e.g. what the row stands for. |
@@ -35,3 +37,15 @@ Row.of("Anna Berger")
     .tag(contactId)
     .build();
 ```
+
+A step of a route, as in the gallery's "Steps":
+
+```java
+Row.of("Turn left into Karl-Liebknecht-Str.")
+    .label("In 120 m")
+    .turn(Turn.LEFT)
+    .mark(Mark.text("120 m"))
+    .build();
+```
+
+A `\n` in the `sub` text ends its first line there.

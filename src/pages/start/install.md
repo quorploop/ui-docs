@@ -11,7 +11,7 @@ compile it together with your app:
 
 ```sh
 git submodule add https://git.brokenpipes.de/mp02/ui.git ui
-git -C ui checkout v2.0.0
+git -C ui checkout v2.1.0
 javac … -d build/classes $(find src ui/src build/gen -name '*.java')
 aapt2 link … -A ui/assets …                # the font
 ```

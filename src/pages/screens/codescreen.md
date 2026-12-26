@@ -30,7 +30,10 @@ s.show(Arrays.asList(
 | Sheet | |
 |---|---|
 | `Sheet.code(matrix, caption)` | A code from its modules. The caption is left out if it would make the code smaller. |
-| `Sheet.image(bitmap, caption)` | A ready code image, enlarged in whole steps, turned into pure dark and light. |
+| `Sheet.image(bitmap, caption)` | A ready code image, enlarged in whole steps, turned into pure dark and light. An image larger than the screen is shrunk to fit, never cropped. |
+
+A code that is a grid of modules stays sharpest as `Sheet.code(matrix)`. A shrunk image makes each pixel the majority
+of the pixels it covers.
 | `Sheet.info(picture, lines)` | A picture with lines of text under it. |
 
 Several sheets are paged with up/down; page dots show where one is. `busy(text)` shows the pulse while waiting,
