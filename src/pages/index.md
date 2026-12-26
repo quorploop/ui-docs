@@ -24,3 +24,11 @@ On other phones the same layout is letterboxed and scaled, with a small status s
 The library is UI only: no contacts, apps, location or network code. Those stay in the apps.
 
 All classes are in `de.quorploop.mp02.ui` and its subpackages `list` and `screen`.
+
+<div data-after-toc></div>
+
+## License
+
+mp02-ui is free software under the [GNU General Public License v3](https://git.brokenpipes.de/mp02/ui/src/branch/main/LICENSE).
+The font, Noto Sans Display, is under the SIL Open Font License; this site uses it too. The gallery's base map comes
+from Natural Earth and is in the public domain.

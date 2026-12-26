@@ -22,6 +22,6 @@ e.setListener(new EventScreen.Listener() {
 e.show("Wake up", "07:30", "Snooze", "Turn off");   // the gentle choice first
 ```
 
-On other phones the state line has an accent dot in front (`setDot(false)` hides it, `setArrow(Arrow.INCOMING)`
+On other phones the state line has an accent dot in front (`setDot(false)` hides it, `setArrow(Arrow.IN)`
 replaces it) and `setFooter(left, right)` adds a small text on each side of the bottom edge. `chosen()` is the
 selected choice.

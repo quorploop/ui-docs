@@ -21,7 +21,7 @@ Immutable. Change a row with `row.toBuilder()…build()` and `list.replaceRow(i,
 | `sub(text)` | Second text under the selected row, up to two lines; the rest scrolls. |
 | `label(text)` | Small white line over the selected row ("Today at 19:56"). |
 | `labelCount(n)` | Count in a circle after the label, shown from 2. |
-| `arrow(Arrow)` | `INCOMING`, `OUTGOING` or `MISSED`, in front of the row. |
+| `arrow(Arrow)` | `IN`, `OUT` or `MISSED`, in front of the row. |
 | `turn(Turn)` | The direction of a route step: in the margin when unselected, in front of the text when selected. |
 | `dot()` | The state dot of the item that plays: left of the text, or in front of the second line when selected. |
 | `mark(m)`, `marks(m…)` | Marks at the right end, see [Marks](marks.html). |

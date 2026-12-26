@@ -15,6 +15,8 @@ Previous and next on a section page follow the nav order.
 
 The screenshots in `public/img/` come from the mp02-ui gallery: `./screenshots.sh` takes them again on a 320×240
 emulator or phone with the gallery installed.
+The glyph pictures in `public/img/glyphs/` are drawn by `node tools/glyphs.mjs` from the library's glyph geometry
+(ported from `Glyphs.java`). `public/fonts/` holds the library's Noto Sans Display for the Fonts and Theme examples.
 
 ⌘K (Ctrl K) searches all pages. The index, `search.js`, is built from the pages by `src/pages/search.js.ts`; a result
 opens `page.html?hl=…#section` and highlights the matches in that section (Esc clears them).

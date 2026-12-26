@@ -17,6 +17,9 @@ const at = order.findIndex((s) => s.href === path);
 const prev = folder && at > 0 ? order[at - 1] : null;
 const next = folder && at >= 0 && at < order.length - 1 ? order[at + 1] : null;
 const topOf = (s) => tops.find((t) => t.folder === s.folder).title;
+// A page can put a part after its list of sections (the start page's License): everything after this marker.
+const AFTER_TOC = /<div data-after-toc><\/div>/;
+const [body, afterToc = ''] = (await Astro.slots.render('default')).split(AFTER_TOC);
 const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmatter.title} · ${top.title} · mp02-ui` : `${frontmatter.title} · mp02-ui`;
 ---
 <!doctype html>
@@ -25,6 +28,7 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
+  <style set:html={`@font-face { font-family: "Noto Sans Display"; src: url("${base}fonts/noto_sans_display.ttf"); font-display: swap; }`}></style>
 </head>
 <body>
   <nav>
@@ -36,7 +40,7 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
   </nav>
   <main>
     {folder && <p class="crumb"><a href={base + top.href}>{top.title}</a></p>}
-    <slot />
+    <Fragment set:html={body} />
     {toc.length > 0 && (
       <ol class="toc">
         {toc.map((s) => (
@@ -44,6 +48,7 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
         ))}
       </ol>
     )}
+    <Fragment set:html={afterToc} />
     {(prev || next) && (
       <nav class="pager" aria-label="Previous and next">
         {prev ? <a class="prev" href={base + prev.href}><span>← {topOf(prev)}</span>{prev.title}</a> : <span />}
@@ -299,6 +304,37 @@ const title = frontmatter.title === 'mp02-ui' ? 'mp02-ui' : folder ? `${frontmat
   @media (max-width: 600px) { .shots { flex-wrap: wrap; } }
   .shots img { flex: 0 1 320px; min-width: 0; height: auto; outline: 1px solid var(--faint); }
   hr { border: 0; border-top: 1px solid var(--faint); }
+  /* Glyphs, colours and type as the library draws them */
+  .glyphs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 220px; }
+  .glyphs img { max-width: 100%; height: auto; }
+  td:has(> .glyphs) { vertical-align: middle; }
+  .glyph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 16px 8px; margin: 20px 0; }
+  .glyph-grid figure { margin: 0; text-align: center; }
+  .glyph-grid figcaption code { font-size: 12px; color: var(--dim); }
+  .swatch { display: inline-block; width: 28px; height: 28px; vertical-align: middle; outline: 1px solid var(--faint); }
+  .theme-samples { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+  .theme-sample { margin: 0; flex: 0 1 320px; }
+  .theme-sample figcaption { color: var(--dim); font-size: 14px; margin-top: 6px; }
+  .ts-screen {
+    height: 240px; box-sizing: border-box; padding-top: 30px; overflow: hidden;
+    background: var(--sample-bg); outline: 1px solid var(--faint);
+    font-family: "Noto Sans Display", sans-serif; line-height: 1;
+  }
+  .ts-screen p { margin: 0; white-space: nowrap; }
+  .ts-label { font-size: 16px; padding: 0 0 6px 8px; }
+  .ts-selected { font-size: 40px; padding: 0 0 10px 5px; }
+  .ts-row { position: relative; font-size: 24px; height: 32px; padding-left: 30px; color: rgba(255, 255, 255, .506); }
+  .ts-faint { color: rgba(255, 255, 255, .25); }
+  .ts-dot { position: absolute; left: 15px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--sample-accent); }
+  .ts-rule { height: 0 !important; margin: 0 6px 6px 30px !important; border-top: 1px solid rgba(255, 255, 255, .25); }
+  .font-sample {
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 20px;
+    margin: 20px 0; padding: 16px 16px 16px 5px; border: 1px solid var(--faint);
+  }
+  .font-sample p { margin: 0; font-family: "Noto Sans Display", sans-serif; line-height: 1.15; overflow-wrap: anywhere; outline: none; }
+  .font-sample p:focus { box-shadow: inset 2px 0 var(--fg); }
+  .font-sample p.dim { color: var(--dim); }
+  .font-sample span { color: var(--dim); font-size: 13px; text-align: right; }
 
   /* Collector pages and section pages */
   .crumb { margin: 40px 0 0; font-size: 15px; }
